@@ -104,6 +104,7 @@ text.data.align_y = 'CENTER'
 text.data.size = 0.55
 text.data.extrude = 0.08
 text.data.materials.append(principled('TextMat', (1.0, 1.0, 1.0), 0.35))
+text.rotation_euler = (math.radians(90), 0, 0)  # tegakkan tulisan menghadap kamera (default teks Blender tiduran menghadap atas)
 text.location.z = 2.6
 text.keyframe_insert(data_path='location', frame=1)
 text.location.z = 2.9
