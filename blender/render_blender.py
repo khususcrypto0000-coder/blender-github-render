@@ -17,14 +17,14 @@ scene.render.resolution_percentage = 100
 scene.render.fps = 24
 scene.frame_start = 1
 scene.frame_end = 120  # 5 detik
-scene.render.image_settings.file_format = 'FFMPEG'
-scene.render.ffmpeg.format = 'MPEG4'
-scene.render.ffmpeg.codec = 'H264'
-scene.render.ffmpeg.constant_rate_factor = 'MEDIUM'
+# Blender 5.x tidak lagi menerima FFMPEG di image_settings:
+# render sebagai urutan PNG, lalu encode ke MP4 pakai ffmpeg (step workflow).
+scene.render.image_settings.file_format = 'PNG'
 
 out_dir = os.path.join(os.getcwd(), 'output')
-os.makedirs(out_dir, exist_ok=True)
-scene.render.filepath = os.path.join(out_dir, 'blender-via-github.mp4')
+frames_dir = os.path.join(out_dir, 'frames')
+os.makedirs(frames_dir, exist_ok=True)
+scene.render.filepath = os.path.join(frames_dir, 'frame_####.png')
 
 # World: latar gelap kebiruan
 world = bpy.data.worlds['World']
@@ -123,6 +123,6 @@ look_at(cam, (0, 0, 1.3))
 cam.keyframe_insert(data_path='location', frame=120)
 cam.keyframe_insert(data_path='rotation_euler', frame=120)
 
-# Render animasi
+# Render animasi (urutan PNG)
 bpy.ops.render.render(animation=True)
 print('RENDER SELESAI:', scene.render.filepath)
