@@ -26,8 +26,12 @@ frames_dir = os.path.join(out_dir, 'frames')
 os.makedirs(frames_dir, exist_ok=True)
 scene.render.filepath = os.path.join(frames_dir, 'frame_####.png')
 
-# World: latar gelap kebiruan
-world = bpy.data.worlds['World']
+# World: latar gelap kebiruan (scene kosong Blender 5 tidak punya World, bikin baru)
+if 'World' in bpy.data.worlds:
+    world = bpy.data.worlds['World']
+else:
+    world = bpy.data.worlds.new('World')
+scene.world = world
 world.use_nodes = True
 bg = world.node_tree.nodes['Background']
 bg.inputs[0].default_value = (0.02, 0.03, 0.06, 1)
