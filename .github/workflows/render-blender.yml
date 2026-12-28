@@ -1,0 +1,19 @@
+name: Render Blender
+on:
+  workflow_dispatch:
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update && sudo apt-get install -y blender
+      - name: Render video
+        run: blender -b --python blender/render_blender.py
+      - name: List output
+        run: ls -la output/
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: blender-video
+          path: output/blender-via-github.mp4
